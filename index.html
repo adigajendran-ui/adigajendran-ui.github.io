@@ -916,14 +916,15 @@
           </h3>
 
           <p class="project-summary">
-            Built a local browser-based chess trainer with an
-            interactive board, legal-move validation, and
-            Stockfish-powered play.
+            Built a local browser-based chess trainer with server-side legal-move
+            validation, Stockfish-powered play and analysis, engine-based move
+            review, and a local PGN archive.
           </p>
 
           <p class="project-status">
-            Graduate project &nbsp;·&nbsp;
-            Local browser application
+            Local application &nbsp;·&nbsp;
+            Stockfish installation required &nbsp;·&nbsp;
+            Optional ML models require user-supplied PGNs and local training
           </p>
 
           <p class="project-links">
@@ -943,23 +944,31 @@
             <div class="details-content">
 
               <p class="stack-line">
-                PYTHON · JAVASCRIPT · STOCKFISH · MACHINE LEARNING
-                · PGN DATA PROCESSING
+                PYTHON · FASTAPI · PYTHON-CHESS · STOCKFISH · JAVASCRIPT
+                · OPTIONAL SCIKIT-LEARN
               </p>
 
               <ul>
                 <li>
-                  Implemented opening recognition using a
-                  transposition-aware opening book and a
-                  machine-learning classifier trained on
-                  PGN-derived board positions.
+                  Validated legal moves on the server with python-chess and managed
+                  Stockfish gameplay and analysis through the UCI engine adapter.
                 </li>
 
                 <li>
-                  Built engine-evaluated blunder detection from
-                  board/move features and a pipeline for PGN parsing,
-                  dataset generation, model evaluation, personalized
-                  opening recommendations, and automatic game logging.
+                  Recognized curated openings through longest-prefix UCI move
+                  matching and reviewed played moves against Stockfish evaluations
+                  using centipawn-loss categories.
+                </li>
+
+                <li>
+                  Added optional PGN dataset-building and model-training scripts
+                  with game-grouped holdout evaluation. No trained model artifacts
+                  or sample PGNs are bundled.
+                </li>
+                
+                <li>
+                  Stored completed games as local PGN files and generated rule-based
+                  opening study suggestions from the player's own game results.
                 </li>
               </ul>
 
